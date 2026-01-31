@@ -9,6 +9,12 @@ data "azurerm_kubernetes_service_versions" "current" {
 }
  
 
+resource "tls_private_key" "ssh" {
+  algorithm = "RSA"
+  rsa_bits  = 4096
+}
+
+
 resource "azurerm_kubernetes_cluster" "aks-cluster" {
   name                  = "techtutorialwithpiyush-aks-cluster"
   location              = var.location
@@ -20,7 +26,6 @@ resource "azurerm_kubernetes_cluster" "aks-cluster" {
   default_node_pool {
     name       = "defaultpool"
     vm_size    = "Standard_DS2_v2"
-    zones   = [1, 2, 3]
     auto_scaling_enabled = true
     max_count            = 3
     min_count            = 1
@@ -28,12 +33,12 @@ resource "azurerm_kubernetes_cluster" "aks-cluster" {
     type                 = "VirtualMachineScaleSets"
     node_labels = {
       "nodepool-type"    = "system"
-      "environment"      = "prod"
+      "environment"      = "demo"
       "nodepoolos"       = "linux"
      } 
    tags = {
       "nodepool-type"    = "system"
-      "environment"      = "prod"
+      "environment"      = "demo"
       "nodepoolos"       = "linux"
    } 
   }
@@ -49,7 +54,7 @@ resource "azurerm_kubernetes_cluster" "aks-cluster" {
   linux_profile {
     admin_username = "ubuntu"
     ssh_key {
-        key_data = trimspace(file(var.ssh_public_key))
+        key_data = tls_private_key.ssh.public_key_openssh
     }
   }
 
@@ -58,6 +63,8 @@ resource "azurerm_kubernetes_cluster" "aks-cluster" {
       load_balancer_sku = "standard"
   }
 
+  oidc_issuer_enabled       = true
+  open_service_mesh_enabled = false
     
   }
 

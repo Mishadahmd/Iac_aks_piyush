@@ -13,3 +13,10 @@ resource "azurerm_key_vault" "kv" {
  
 }
 
+# Grant the Service Principal permission to read/write secrets
+resource "azurerm_role_assignment" "sp_keyvault_access" {
+  scope              = azurerm_key_vault.kv.id
+  role_definition_name = "Key Vault Secrets Officer"
+  principal_id       = var.service_principal_object_id
+}
+

@@ -10,13 +10,16 @@ variable "location" {
 }
 
 variable "service_principal_name" {
-  type = string
+  type        = string
+  description = "Name for the Azure AD Service Principal to create"
 }
 
 variable "keyvault_name" {
-  type = string
+  type        = string
+  description = "Name for the Azure Key Vault to create"
 }
 
 variable "SUB_ID" {
-  type = string
+  type        = string
+  description = "Azure subscription ID (GUID) used for role assignment scope"
 }

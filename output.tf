@@ -13,3 +13,18 @@ output "client_secret" {
   sensitive = true
 
 }
+
+output "kubeconfig_path" {
+  description = "Path to the written kubeconfig file"
+  value       = local_file.kubeconfig.filename
+}
+
+output "keyvault_id" {
+  description = "ID of the created Key Vault"
+  value       = module.keyvault.keyvault_id
+}
+
+output "aks_cluster_name" {
+  description = "Name of the AKS cluster (if exported by the aks module)"
+  value       = try(module.aks.cluster_name, module.aks.name, null)
+}

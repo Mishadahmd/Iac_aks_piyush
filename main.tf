@@ -19,8 +19,8 @@ resource "azurerm_role_assignment" "rolespn" {
   principal_id         = module.ServicePrincipal.service_principal_object_id
 
   depends_on = [
-    module.ServicePrincipal
-  ]
+    module.ServicePrincipal, azurerm_resource_group.rg1]
+  
 }
 
 module "keyvault" {
